@@ -38,7 +38,8 @@ Report vulnerabilities privately through GitHub. See the [security policy](SECUR
 uv sync --locked
 
 # Run locally
-uv run --locked uvicorn twinkly_mcp.server:app --reload
+TWINKLY_API_KEY=local-dev-key uv run --locked uvicorn twinkly_mcp.server:app \
+  --host 127.0.0.1 --reload
 
 # Run tests
 uv run --locked pytest --cov=twinkly_mcp --cov-branch --cov-report=term-missing --cov-fail-under=81
@@ -75,7 +76,7 @@ JavaScript source and reviews dependency changes on pull requests.
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `TWINKLY_API_KEY` | Yes | API key for authentication |
+| `TWINKLY_API_KEY` | Yes | Nonblank bearer key required at startup |
 | `PORT` | No | Port to bind (default: 8000) |
 
 ## Phone remote
@@ -86,7 +87,9 @@ See the [remote configuration and verification guide](docs/REMOTE.md).
 ## Deployment
 
 The Render blueprint is `render.yaml`; the repository's default branch is `master`.
-Render auto-deployment follows the branch configured for the service.
+Render auto-deployment follows the branch configured for the service. Set
+`TWINKLY_API_KEY` as a secret in the Render dashboard before deploying. The server
+fails startup if the key is missing or blank.
 
 Render detects the committed `uv.lock` and provides UV natively. The blueprint
 pins UV 0.13.1 and Python 3.11.17, installs production dependencies with

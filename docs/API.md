@@ -6,13 +6,13 @@ Control your Twinkly LED wall via simple HTTP requests.
 
 ## Authentication
 
-When `TWINKLY_API_KEY` is set, all endpoints (except `/health`) require:
+Set a nonblank `TWINKLY_API_KEY` before starting the server. HTTP API and MCP
+requests require the bearer token below. The health check remains public, and
+the [phone remote](REMOTE.md) uses its own authentication.
 
 ```
 Authorization: Bearer YOUR_API_KEY
 ```
-
-If no API key is configured, endpoints are publicly accessible.
 
 ---
 

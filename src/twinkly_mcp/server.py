@@ -2,6 +2,8 @@
 
 import hmac
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastmcp import FastMCP
 from starlette.applications import Starlette
@@ -17,8 +19,9 @@ from .queue import card_registry, command_queue
 
 
 def get_api_key() -> str | None:
-    """Get API key from environment."""
-    return os.environ.get("TWINKLY_API_KEY")
+    """Get a nonblank API key from the environment."""
+    key = os.environ.get("TWINKLY_API_KEY")
+    return key if key and key.strip() else None
 
 
 # ============================================================
@@ -268,9 +271,7 @@ class APIKeyAuthMiddleware(BaseHTTPMiddleware):
         api_key = get_api_key()
 
         if not api_key:
-            if os.environ.get("RENDER") == "true" or os.environ.get("TWINKLY_REMOTE_KEY"):
-                return JSONResponse({"error": "API authentication unavailable"}, status_code=503)
-            return await call_next(request)
+            return JSONResponse({"error": "API authentication unavailable"}, status_code=503)
 
         auth_header = request.headers.get("authorization", "")
 
@@ -298,6 +299,16 @@ class APIKeyAuthMiddleware(BaseHTTPMiddleware):
 # Get MCP ASGI app
 mcp_app = mcp.http_app(path="/mcp")
 
+
+@asynccontextmanager
+async def lifespan(app: Starlette) -> AsyncIterator[None]:
+    """Validate API authentication before starting the MCP session manager."""
+    if get_api_key() is None:
+        raise RuntimeError("Set TWINKLY_API_KEY to a nonblank value before starting Twinkly MCP.")
+    async with mcp_app.lifespan(app):
+        yield
+
+
 # Create combined Starlette app with MCP lifespan
 app = Starlette(
     routes=[
@@ -317,7 +328,7 @@ app = Starlette(
     middleware=[
         Middleware(APIKeyAuthMiddleware),
     ],
-    lifespan=mcp_app.lifespan,
+    lifespan=lifespan,
 )
 
 
