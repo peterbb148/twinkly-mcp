@@ -27,6 +27,10 @@ and examples.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the issue and fork workflow, a
 hardware-free local smoke check, and the checks required before review.
 
+## Security
+
+Report vulnerabilities privately through GitHub. See the [security policy](SECURITY.md).
+
 ## Development
 
 ```bash
