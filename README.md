@@ -27,6 +27,8 @@ and examples.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the issue and fork workflow, a
 hardware-free local smoke check, and the checks required before review.
 
+Our [code of conduct](CODE_OF_CONDUCT.md) applies in project spaces.
+
 ## Security
 
 Report vulnerabilities privately through GitHub. See the [security policy](SECURITY.md).

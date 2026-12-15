@@ -17,6 +17,8 @@ shows which issues are currently labelled for newcomers.
 For security vulnerabilities, use the private channel in the
 [security policy](SECURITY.md).
 
+Our [code of conduct](CODE_OF_CONDUCT.md) applies in project spaces.
+
 ## Set up your fork
 
 Fork the repository on GitHub, then replace `YOUR_GITHUB_LOGIN` below.
