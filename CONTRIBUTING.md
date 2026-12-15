@@ -10,9 +10,13 @@ For a server overview, see the [README](README.md) and [HTTP API](docs/API.md).
 
 Search the [issue tracker](https://github.com/peterbb148/twinkly-mcp/issues).
 Describe the problem, proposed outcome, and how to verify it. Agree on scope
-with the maintainer before starting. The
-[good first issue list](https://github.com/peterbb148/twinkly-mcp/labels/good%20first%20issue)
-shows which issues are currently labelled for newcomers.
+with the maintainer before starting.
+
+If this is your first contribution, browse
+[open starter issues](https://github.com/peterbb148/twinkly-mcp/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+for small tasks with local verification steps. You can also browse
+[open help wanted issues](https://github.com/peterbb148/twinkly-mcp/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+for other opportunities.
 
 For security vulnerabilities, use the private channel in the
 [security policy](SECURITY.md).
