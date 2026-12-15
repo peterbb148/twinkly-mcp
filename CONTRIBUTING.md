@@ -3,7 +3,7 @@
 This repository owns the MCP and HTTP APIs, command queue, and phone remote.
 For cards, rendering, or device output, see the
 [Twinkly Wall repository](https://github.com/peterbb148/twinkly-wall) and its
-[contributor guide issue](https://github.com/peterbb148/twinkly-wall/issues/96).
+[contributor guide](https://github.com/peterbb148/twinkly-wall/blob/main/CONTRIBUTING.md).
 For a server overview, see the [README](README.md) and [HTTP API](docs/API.md).
 
 ## Start with an issue
