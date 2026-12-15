@@ -14,6 +14,9 @@ with the maintainer before starting. The
 [good first issue list](https://github.com/peterbb148/twinkly-mcp/labels/good%20first%20issue)
 shows which issues are currently labelled for newcomers.
 
+For security vulnerabilities, use the private channel in the
+[security policy](SECURITY.md).
+
 ## Set up your fork
 
 Fork the repository on GitHub, then replace `YOUR_GITHUB_LOGIN` below.
