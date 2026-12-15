@@ -70,7 +70,12 @@ uv run --locked pip-audit --no-deps --disable-pip --requirement /tmp/twinkly-mcp
 ```
 
 CI runs these checks on pull requests and pushes to `master`, and weekly to catch
-new advisories. Dependabot checks UV dependencies and GitHub Actions weekly.
+new advisories. If the scheduled audit fails, use the audit commands above to
+reproduce it, check the reported fixed versions, and open an issue linking the
+failed run. For a targeted lockfile fix, use `uv lock --upgrade-package PACKAGE`
+and rerun the tests and audit before opening a PR.
+
+Dependabot checks UV dependencies and GitHub Actions weekly.
 GitHub Dependabot alerts and security updates must also be enabled in repository
 settings; adding the configuration does not enable those settings.
 
