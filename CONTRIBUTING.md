@@ -92,7 +92,11 @@ attribution and confirm redistribution rights for third-party material.
 3. Mark the same PR ready for review once the agreed work is complete and checks
    pass. Push review fixes to the same branch and resolve review conversations.
 4. Keep the branch current with `master` and ask the maintainer to review the
-   final revision. GitHub requires the checks to pass and review conversations
-   to be resolved before merge. The maintainer reviews contributor changes.
-   Issue [#37](https://github.com/peterbb148/twinkly-mcp/issues/37) tracks
-   enforcing code-owner approval and stale approval dismissal in GitHub.
+   final revision. Contributor PRs need one code-owner approval. New commits
+   dismiss stale approvals, so request a fresh review after pushing changes.
+
+All changes to `master` go through a PR. The branch must be current, all four
+required checks must pass, and review conversations must be resolved. The
+maintainer can use a PR-only exception for code-owner approval on their own
+changes. The checks, branch freshness, and conversation requirements apply to
+those PRs as well.
