@@ -11,7 +11,7 @@ from twinkly_mcp.server import app, mcp
 @pytest.fixture(autouse=True)
 def reset_state(monkeypatch):
     """Keep registry, queue, and authentication isolated between compatibility tests."""
-    monkeypatch.delenv("TWINKLY_API_KEY", raising=False)
+    monkeypatch.setenv("TWINKLY_API_KEY", "test-key")
     cards = card_registry.list_cards()
     card_registry.register(["clock", "snow"])
     command_queue.clear()
@@ -23,24 +23,20 @@ def reset_state(monkeypatch):
 @pytest.fixture
 def client():
     """Run the combined ASGI application with its MCP lifespan enabled."""
-    with TestClient(app) as test_client:
+    with TestClient(app, headers={"Authorization": "Bearer test-key"}) as test_client:
         yield test_client
 
 
-def test_http_command_round_trip(client, monkeypatch):
+def test_http_command_round_trip(client):
     """Authenticated commands preserve their payloads through the Pi polling API."""
-    monkeypatch.setenv("TWINKLY_API_KEY", "test-key")
-    headers = {"Authorization": "Bearer test-key"}
-    response = client.post(
-        "/api/twinklysay", json={"text": " Hello ", "color": " gold "}, headers=headers
-    )
+    response = client.post("/api/twinklysay", json={"text": " Hello ", "color": " gold "})
     assert response.status_code == 200
     message_id = response.json()["command_id"]
-    response = client.post("/api/run_card", json={"card_id": " CLOCK "}, headers=headers)
+    response = client.post("/api/run_card", json={"card_id": " CLOCK "})
     assert response.status_code == 200
     card_id = response.json()["command_id"]
 
-    response = client.get("/api/commands/poll", headers=headers)
+    response = client.get("/api/commands/poll")
     assert response.status_code == 200
     commands = response.json()["commands"]
     assert [(cmd["type"], cmd["payload"]) for cmd in commands] == [
@@ -48,7 +44,7 @@ def test_http_command_round_trip(client, monkeypatch):
         ("run_card", {"card_id": "clock"}),
     ]
     assert commands[0]["created_at"].endswith("+00:00")
-    response = client.get("/api/commands/poll", params={"after": message_id}, headers=headers)
+    response = client.get("/api/commands/poll", params={"after": message_id})
     assert [cmd["id"] for cmd in response.json()["commands"]] == [card_id]
 
 
@@ -90,9 +86,8 @@ def test_malformed_json_is_rejected(client, endpoint):
 
 
 @pytest.mark.parametrize("endpoint", ["/api/twinklysay", "/api/run_card", "/api/cards/register"])
-def test_write_endpoints_require_authentication(client, monkeypatch, endpoint):
-    monkeypatch.setenv("TWINKLY_API_KEY", "test-key")
-    assert client.post(endpoint, json={}).status_code == 401
+def test_write_endpoints_require_authentication(client, endpoint):
+    assert client.post(endpoint, json={}, headers={"Authorization": ""}).status_code == 401
     assert client.get("/health").status_code == 200
     assert len(command_queue) == 0
 
