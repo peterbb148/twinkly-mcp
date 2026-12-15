@@ -1,0 +1,31 @@
+name: Feature request
+description: Propose a change to the MCP server, HTTP API, or phone remote.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Redact credentials and production details. Report
+        vulnerabilities through [GitHub private reporting](https://github.com/peterbb148/twinkly-mcp/security/advisories/new).
+        For new cards or rendering changes, use [Twinkly Wall](https://github.com/peterbb148/twinkly-wall/issues/new/choose).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the need and how it affects your use of the project.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed outcome and scope
+      description: Describe what should change and any relevant boundaries.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How to verify it
+      description: Describe what someone should be able to observe or test.
+    validations:
+      required: true
