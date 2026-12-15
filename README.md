@@ -1,6 +1,12 @@
 # Twinkly MCP
 
-MCP server for remote control of a Twinkly LED wall. Deployed on Render, controlled via Claude Desktop or other MCP clients.
+MCP server and HTTP API for remote control of a Twinkly LED wall. Deployed on
+Render, controlled via Claude Desktop or other MCP clients.
+[Twinkly Wall](https://github.com/peterbb148/twinkly-wall) runs on the display
+device and handles card rendering.
+
+- [Run the server locally](docs/ARCHITECTURE.md#run-one-command-locally)
+- [Contribute to the server](CONTRIBUTING.md)
 
 ## Architecture
 
