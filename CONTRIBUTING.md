@@ -39,30 +39,8 @@ uv sync --locked --python 3.11.17
 
 ## Run a local smoke check
 
-Start the server on the loopback interface with a throwaway key. This check
-requires only your local server and a second terminal.
-
-```bash
-TWINKLY_API_KEY=local-smoke-test uv run --locked --python 3.11.17 \
-  uvicorn twinkly_mcp.server:app --host 127.0.0.1 --port 8000
-```
-
-In the second terminal, check the public health endpoint, queue a message, and
-read the queue as a Wall client would.
-
-```bash
-curl --fail --silent --show-error http://127.0.0.1:8000/health
-curl --fail --silent --show-error http://127.0.0.1:8000/api/twinklysay \
-  -H 'Authorization: Bearer local-smoke-test' \
-  -H 'Content-Type: application/json' \
-  --data '{"text":"Hello from a local checkout"}'
-curl --fail --silent --show-error http://127.0.0.1:8000/api/commands/poll \
-  -H 'Authorization: Bearer local-smoke-test'
-```
-
-Expect a healthy status, a queued response with a command ID, and a poll response
-containing that command. This exercises the server and in-memory queue. Stop
-Uvicorn with Ctrl+C when finished.
+Follow the [server architecture and local walkthrough](docs/ARCHITECTURE.md)
+to start the service, submit a command, and poll the queue with a local test key.
 
 ## Run the same checks as CI
 

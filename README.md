@@ -8,6 +8,9 @@ MCP server for remote control of a Twinkly LED wall. Deployed on Render, control
 Claude Desktop ──MCP──▶ Render (twinkly-mcp) ◀──HTTP poll── Raspberry Pi
 ```
 
+See the [server architecture and local walkthrough](docs/ARCHITECTURE.md)
+for a command trace and a test you can run without hardware.
+
 ## MCP Tools
 
 - `list_cards()` lists available card IDs.
