@@ -65,9 +65,20 @@ reproduce it, check the reported fixed versions, and open an issue linking the
 failed run. For a targeted lockfile fix, use `uv lock --upgrade-package PACKAGE`
 and rerun the tests and audit before opening a PR.
 
-Dependabot checks UV dependencies and GitHub Actions weekly.
-GitHub Dependabot alerts and security updates must also be enabled in repository
-settings; adding the configuration does not enable those settings.
+Dependabot checks UV dependencies and GitHub Actions weekly. The
+[configuration](.github/dependabot.yml) groups Python minor and patch version
+updates, keeps Actions updates separate, and uses GitHub's default limit of five
+open version-update PRs per ecosystem.
+
+GitHub Dependabot alerts and security updates are enabled separately in the
+repository settings. The weekly locked CI audit runs independently of those
+settings. For update failures, check the relevant Dependabot run and reproduce a
+dependency audit failure with the locked commands above. Keep alert details
+private where appropriate.
+
+Automated PRs follow the same review and CI rules as other changes. Check that
+Python changes keep the UV lockfile consistent and that GitHub Actions remain
+pinned to commit SHAs.
 
 When the repository is public, GitHub Actions also runs CodeQL on the Python and
 JavaScript source and reviews dependency changes on pull requests.
