@@ -210,28 +210,42 @@ GET /health
 ## Quick Examples
 
 ```bash
+# Set the API key used by your local server
+export TWINKLY_API_KEY="local-dev-key"
+
+# Windows PowerShell
+$env:TWINKLY_API_KEY = "local-dev-key"
 
 # Say "Merry Christmas" in red
 curl -X POST http://127.0.0.1:8000/api/twinklysay \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+ -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"text": "Merry Christmas!", "color": "red"}'
 
 # Show the snow animation
 curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+ -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"card_id": "snow"}'
 
 # Show the clock
 curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+ -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"card_id": "clock"}'
 
 # List all available cards
 curl http://127.0.0.1:8000/api/cards \
-  -H "Authorization: Bearer YOUR_API_KEY"
+ -H "Authorization: Bearer $TWINKLY_API_KEY"
+```
+
+### Health Check
+
+The health endpoint is public and does not require authentication.
+
+```bash
+curl http://127.0.0.1:8000/health
+```
 
 ---
 
@@ -242,8 +256,7 @@ curl http://127.0.0.1:8000/api/cards \
 {"error": "Text cannot be empty"}
 {"error": "Unknown card 'invalid'", "available_cards": [...]}
 ```
-
-**401 Unauthorized:** (when API key is required)
+**401 Unauthorized:** Returned when a protected API route receives missing or invalid bearer credentials.
 ```json
 {"error": "Authentication required. Provide Authorization: Bearer <token>"}
 ```
