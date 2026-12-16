@@ -2,7 +2,7 @@
 
 Control your Twinkly LED wall via simple HTTP requests.
 
-**Base URL:** `https://twinkly-mcp.onrender.com`
+**Base URL:** `http://127.0.0.1:8000`
 
 ## Authentication
 
@@ -52,8 +52,9 @@ POST /api/twinklysay
 
 **Example:**
 ```bash
-curl -X POST https://twinkly-mcp.onrender.com/api/twinklysay \
+curl -X POST http://127.0.0.1:8000/api/twinklysay \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -d '{"text": "Hello!", "color": "green"}'
 ```
 
@@ -89,8 +90,9 @@ POST /api/run_card
 
 **Example:**
 ```bash
-curl -X POST https://twinkly-mcp.onrender.com/api/run_card \
+curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -d '{"card_id": "fireworks"}'
 ```
 
@@ -117,7 +119,8 @@ GET /api/cards
 
 **Example:**
 ```bash
-curl https://twinkly-mcp.onrender.com/api/cards
+curl http://127.0.0.1:8000/api/cards \
+  -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
 ---
@@ -152,10 +155,12 @@ GET /api/commands/poll?after=cmd_000005
 **Example:**
 ```bash
 # Get all commands
-curl https://twinkly-mcp.onrender.com/api/commands/poll
+curl http://127.0.0.1:8000/api/commands/poll \
+  -H "Authorization: Bearer YOUR_API_KEY"
 
 # Get commands after specific ID
-curl "https://twinkly-mcp.onrender.com/api/commands/poll?after=cmd_000005"
+curl "http://127.0.0.1:8000/api/commands/poll?after=cmd_000005" \
+  -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
 ---
@@ -205,24 +210,28 @@ GET /health
 ## Quick Examples
 
 ```bash
+
 # Say "Merry Christmas" in red
-curl -X POST https://twinkly-mcp.onrender.com/api/twinklysay \
+curl -X POST http://127.0.0.1:8000/api/twinklysay \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -d '{"text": "Merry Christmas!", "color": "red"}'
 
 # Show the snow animation
-curl -X POST https://twinkly-mcp.onrender.com/api/run_card \
+curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -d '{"card_id": "snow"}'
 
 # Show the clock
-curl -X POST https://twinkly-mcp.onrender.com/api/run_card \
+curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -d '{"card_id": "clock"}'
 
 # List all available cards
-curl https://twinkly-mcp.onrender.com/api/cards
-```
+curl http://127.0.0.1:8000/api/cards \
+  -H "Authorization: Bearer YOUR_API_KEY"
 
 ---
 
