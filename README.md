@@ -86,8 +86,8 @@ dependency audit failure with the locked commands above. Keep alert details
 private where appropriate.
 
 Automated PRs follow the same review and CI rules as other changes. Check that
-Python changes keep the UV lockfile consistent and that GitHub Actions remain
-pinned to commit SHAs.
+Python changes keep the UV lockfile consistent. GitHub requires actions to be
+pinned to a full-length commit SHA.
 
 When the repository is public, GitHub Actions also runs CodeQL on the Python and
 JavaScript source and reviews dependency changes on pull requests.
