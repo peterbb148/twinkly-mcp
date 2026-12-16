@@ -35,9 +35,9 @@ jobs:
       - name: Test with coverage
         run: uv run --locked pytest --cov=twinkly_mcp --cov-branch --cov-report=term-missing --cov-fail-under=81
       - name: Lint
-        run: uv run --locked ruff check src/ tests/
+        run: uv run --locked ruff check src/ tests/ scripts/
       - name: Check formatting
-        run: uv run --locked ruff format --check src/ tests/
+        run: uv run --locked ruff format --check src/ tests/ scripts/
       - name: Export locked dependencies
         run: uv export --locked --all-groups --no-emit-project --format requirements-txt --output-file /tmp/twinkly-mcp-audit.txt
       - name: Audit dependencies
