@@ -71,9 +71,10 @@ attribution and confirm redistribution rights for third-party material.
 1. Push to your fork and open a draft PR against `peterbb148/twinkly-mcp:master`.
    Use `Closes #36` with your own issue number when the PR completes the issue.
    Describe the change and include the actual checks you ran and their results.
-2. GitHub may ask a maintainer to approve the first workflow run from your
-   fork. The PR checks cover tests, lint, formatting, the dependency audit,
-   CodeQL for Python and JavaScript/TypeScript, and dependency review.
+2. GitHub requires maintainer approval for workflow runs from external forks,
+   including forks owned by returning contributors. The PR checks cover tests,
+   lint, formatting, the dependency audit, CodeQL for Python and
+   JavaScript/TypeScript, and dependency review.
 3. Mark the same PR ready for review once the agreed work is complete and checks
    pass. Push review fixes to the same branch and resolve review conversations.
 4. Keep the branch current with `master` and ask the maintainer to review the
