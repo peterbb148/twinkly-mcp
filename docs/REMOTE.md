@@ -65,5 +65,5 @@ the repository's [MIT license](../LICENSE). Regenerate both PNG sizes from
 the repository root with:
 
 ```bash
-uv run --locked python scripts/generate_remote_icons.py
+uv run --no-project --python 3.11.17 python scripts/generate_remote_icons.py
 ```
