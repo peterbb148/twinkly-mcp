@@ -52,8 +52,8 @@ TWINKLY_API_KEY=local-dev-key uv run --locked uvicorn twinkly_mcp.server:app \
 
 # Run tests
 uv run --locked pytest --cov=twinkly_mcp --cov-branch --cov-report=term-missing --cov-fail-under=81
-uv run --locked ruff check src/ tests/
-uv run --locked ruff format --check src/ tests/
+uv run --locked ruff check src/ tests/ scripts/
+uv run --locked ruff format --check src/ tests/ scripts/
 ```
 
 Python 3.11 is selected by `.python-version`. Use UV for dependency changes:

@@ -51,8 +51,8 @@ to start the service, submit a command, and poll the queue with a local test key
 ```bash
 uv run --locked --python 3.11.17 pytest --cov=twinkly_mcp --cov-branch \
   --cov-report=term-missing --cov-fail-under=81
-uv run --locked --python 3.11.17 ruff check src/ tests/
-uv run --locked --python 3.11.17 ruff format --check src/ tests/
+uv run --locked --python 3.11.17 ruff check src/ tests/ scripts/
+uv run --locked --python 3.11.17 ruff format --check src/ tests/ scripts/
 audit_file=$(mktemp)
 uv export --locked --all-groups --no-emit-project --format requirements-txt \
   --output-file "$audit_file"

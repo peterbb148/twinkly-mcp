@@ -56,3 +56,14 @@ curl --fail-with-body https://localhost:8000/api/cards/register \
 Open `https://localhost:8000/remote#key=<remote-key>` using the local remote
 key and tap **Clock**. Confirm the `run_card` command through the privileged
 `/api/commands/poll` endpoint using the MCP bearer key.
+
+## Installation icon source
+
+The original LED-grid artwork is defined in
+[generate_remote_icons.py](../scripts/generate_remote_icons.py) and covered by
+the repository's [MIT license](../LICENSE). Regenerate both PNG sizes from
+the repository root with:
+
+```bash
+uv run --no-project --python 3.11.17 python scripts/generate_remote_icons.py
+```

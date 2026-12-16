@@ -23,14 +23,21 @@ jobs:
         with:
           version: "0.13.1"
           python-version: "3.11.17"
+      - name: Check generated phone remote icons
+        run: |
+          icons=src/twinkly_mcp/remote_assets
+          set -- "$icons/icon-192.png" "$icons/icon-512.png"
+          git ls-files --error-unmatch -- "$@"
+          uv run --no-project --python 3.11.17 python scripts/generate_remote_icons.py
+          git diff --exit-code -- "$@"
       - name: Install locked dependencies
         run: uv sync --locked
       - name: Test with coverage
         run: uv run --locked pytest --cov=twinkly_mcp --cov-branch --cov-report=term-missing --cov-fail-under=81
       - name: Lint
-        run: uv run --locked ruff check src/ tests/
+        run: uv run --locked ruff check src/ tests/ scripts/
       - name: Check formatting
-        run: uv run --locked ruff format --check src/ tests/
+        run: uv run --locked ruff format --check src/ tests/ scripts/
       - name: Export locked dependencies
         run: uv export --locked --all-groups --no-emit-project --format requirements-txt --output-file /tmp/twinkly-mcp-audit.txt
       - name: Audit dependencies
