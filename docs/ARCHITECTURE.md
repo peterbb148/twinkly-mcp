@@ -14,8 +14,9 @@ server, then renders the chosen card or text on the device.
    client. The client can pass `after=<command_id>` on a later poll.
    [Twinkly Wall](https://github.com/peterbb148/twinkly-wall) owns the polling
    client, card rendering, and device output. See the [integration guide](INTEGRATION.md)
-   for the API contract and [Wall #101](https://github.com/peterbb148/twinkly-wall/issues/101)
-   for the companion architecture guide in progress.
+   for the API contract and the
+   [Wall architecture guide](https://github.com/peterbb148/twinkly-wall/blob/main/docs/ARCHITECTURE.md)
+   for the polling client and rendering path.
 
 Propose API, authentication, queue, or MCP tool changes in this repository.
 Propose changes to the polling client, card implementations, or display
@@ -53,6 +54,9 @@ Here Uvicorn runs the server and `curl` stands in for both the HTTP control
 client and the Wall polling client. This exercises the server and its
 in-memory queue without a deployed service, production credentials, or
 physical hardware. Stop Uvicorn with Ctrl+C when finished.
+
+To exercise the actual Wall daemon and terminal rendering, follow the
+[Wall guide's loopback walkthrough](https://github.com/peterbb148/twinkly-wall/blob/main/docs/ARCHITECTURE.md#run-wall-against-a-local-twinkly-mcp-server).
 
 To run the same command handoff in an automated test, use the
 [HTTP round-trip test](../tests/test_compatibility.py).
