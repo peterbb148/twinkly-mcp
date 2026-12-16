@@ -54,7 +54,7 @@ POST /api/twinklysay
 ```bash
 curl -X POST http://127.0.0.1:8000/api/twinklysay \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+     -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"text": "Hello!", "color": "green"}'
 ```
 
@@ -92,7 +92,7 @@ POST /api/run_card
 ```bash
 curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+   -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"card_id": "fireworks"}'
 ```
 
@@ -120,9 +120,8 @@ GET /api/cards
 **Example:**
 ```bash
 curl http://127.0.0.1:8000/api/cards \
-  -H "Authorization: Bearer YOUR_API_KEY"
+   -H "Authorization: Bearer $TWINKLY_API_KEY"
 ```
-
 ---
 
 ### Poll Commands (for Raspberry Pi)
@@ -156,13 +155,11 @@ GET /api/commands/poll?after=cmd_000005
 ```bash
 # Get all commands
 curl http://127.0.0.1:8000/api/commands/poll \
-  -H "Authorization: Bearer YOUR_API_KEY"
-
+    -H "Authorization: Bearer $TWINKLY_API_KEY"
 # Get commands after specific ID
 curl "http://127.0.0.1:8000/api/commands/poll?after=cmd_000005" \
-  -H "Authorization: Bearer YOUR_API_KEY"
+   -H "Authorization: Bearer $TWINKLY_API_KEY"
 ```
-
 ---
 
 ### Register Cards (for Raspberry Pi)
@@ -206,38 +203,46 @@ GET /health
 ```
 
 ---
-
 ## Quick Examples
 
+**For Bash (Linux/macOS):**
+
 ```bash
-# Set the API key used by your local server
 export TWINKLY_API_KEY="local-dev-key"
+```
 
-# Windows PowerShell
+**For Windows PowerShell:**
+
+```powershell
 $env:TWINKLY_API_KEY = "local-dev-key"
+```
 
+**API Examples (Bash):**
+
+```bash
 # Say "Merry Christmas" in red
 curl -X POST http://127.0.0.1:8000/api/twinklysay \
   -H "Content-Type: application/json" \
- -H "Authorization: Bearer $TWINKLY_API_KEY" \
+  -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"text": "Merry Christmas!", "color": "red"}'
 
 # Show the snow animation
 curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
- -H "Authorization: Bearer $TWINKLY_API_KEY" \
+  -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"card_id": "snow"}'
 
 # Show the clock
 curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
- -H "Authorization: Bearer $TWINKLY_API_KEY" \
+  -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"card_id": "clock"}'
 
 # List all available cards
 curl http://127.0.0.1:8000/api/cards \
- -H "Authorization: Bearer $TWINKLY_API_KEY"
+  -H "Authorization: Bearer $TWINKLY_API_KEY"
 ```
+
 
 ### Health Check
 
