@@ -2,7 +2,7 @@
 
 Control your Twinkly LED wall via simple HTTP requests.
 
-**Base URL:** `https://twinkly-mcp.onrender.com`
+**Base URL:** `http://127.0.0.1:8000`
 
 ## Authentication
 
@@ -52,8 +52,9 @@ POST /api/twinklysay
 
 **Example:**
 ```bash
-curl -X POST https://twinkly-mcp.onrender.com/api/twinklysay \
+curl -X POST http://127.0.0.1:8000/api/twinklysay \
   -H "Content-Type: application/json" \
+     -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"text": "Hello!", "color": "green"}'
 ```
 
@@ -89,8 +90,9 @@ POST /api/run_card
 
 **Example:**
 ```bash
-curl -X POST https://twinkly-mcp.onrender.com/api/run_card \
+curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
+   -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"card_id": "fireworks"}'
 ```
 
@@ -117,9 +119,9 @@ GET /api/cards
 
 **Example:**
 ```bash
-curl https://twinkly-mcp.onrender.com/api/cards
+curl http://127.0.0.1:8000/api/cards \
+   -H "Authorization: Bearer $TWINKLY_API_KEY"
 ```
-
 ---
 
 ### Poll Commands (for Raspberry Pi)
@@ -152,12 +154,12 @@ GET /api/commands/poll?after=cmd_000005
 **Example:**
 ```bash
 # Get all commands
-curl https://twinkly-mcp.onrender.com/api/commands/poll
-
+curl http://127.0.0.1:8000/api/commands/poll \
+    -H "Authorization: Bearer $TWINKLY_API_KEY"
 # Get commands after specific ID
-curl "https://twinkly-mcp.onrender.com/api/commands/poll?after=cmd_000005"
+curl "http://127.0.0.1:8000/api/commands/poll?after=cmd_000005" \
+   -H "Authorization: Bearer $TWINKLY_API_KEY"
 ```
-
 ---
 
 ### Register Cards (for Raspberry Pi)
@@ -201,27 +203,53 @@ GET /health
 ```
 
 ---
-
 ## Quick Examples
+
+**For Bash (Linux/macOS):**
+
+```bash
+export TWINKLY_API_KEY="local-dev-key"
+```
+
+**For Windows PowerShell:**
+
+```powershell
+$env:TWINKLY_API_KEY = "local-dev-key"
+```
+
+**API Examples (Bash):**
 
 ```bash
 # Say "Merry Christmas" in red
-curl -X POST https://twinkly-mcp.onrender.com/api/twinklysay \
+curl -X POST http://127.0.0.1:8000/api/twinklysay \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"text": "Merry Christmas!", "color": "red"}'
 
 # Show the snow animation
-curl -X POST https://twinkly-mcp.onrender.com/api/run_card \
+curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"card_id": "snow"}'
 
 # Show the clock
-curl -X POST https://twinkly-mcp.onrender.com/api/run_card \
+curl -X POST http://127.0.0.1:8000/api/run_card \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TWINKLY_API_KEY" \
   -d '{"card_id": "clock"}'
 
 # List all available cards
-curl https://twinkly-mcp.onrender.com/api/cards
+curl http://127.0.0.1:8000/api/cards \
+  -H "Authorization: Bearer $TWINKLY_API_KEY"
+```
+
+
+### Health Check
+
+The health endpoint is public and does not require authentication.
+
+```bash
+curl http://127.0.0.1:8000/health
 ```
 
 ---
@@ -233,8 +261,7 @@ curl https://twinkly-mcp.onrender.com/api/cards
 {"error": "Text cannot be empty"}
 {"error": "Unknown card 'invalid'", "available_cards": [...]}
 ```
-
-**401 Unauthorized:** (when API key is required)
+**401 Unauthorized:** Returned when a protected API route receives missing or invalid bearer credentials.
 ```json
 {"error": "Authentication required. Provide Authorization: Bearer <token>"}
 ```
