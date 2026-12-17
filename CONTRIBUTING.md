@@ -9,8 +9,9 @@ For a server overview, see the [README](README.md) and [HTTP API](docs/API.md).
 ## Start with an issue
 
 Search the [issue tracker](https://github.com/peterbb148/twinkly-mcp/issues).
-Describe the problem, proposed outcome, and how to verify it. Agree on scope
-with the maintainer before starting.
+If there’s no matching issue, open one with the problem and expected outcome.
+For bugs, include the version, environment, and steps to reproduce. Discuss
+larger changes with the maintainer before starting.
 
 If this is your first contribution, browse
 [open starter issues](https://github.com/peterbb148/twinkly-mcp/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
@@ -68,21 +69,17 @@ attribution and confirm redistribution rights for third-party material.
 
 ## Submit a pull request
 
-1. Push to your fork and open a draft PR against `peterbb148/twinkly-mcp:master`.
-   Use `Closes #36` with your own issue number when the PR completes the issue.
-   Describe the change and include the actual checks you ran and their results.
-2. GitHub requires maintainer approval for workflow runs from external forks,
-   including forks owned by returning contributors. The PR checks cover tests,
-   lint, formatting, the dependency audit, CodeQL for Python and
-   JavaScript/TypeScript, and dependency review.
-3. Mark the same PR ready for review once the agreed work is complete and checks
-   pass. Push review fixes to the same branch and resolve review conversations.
-4. Keep the branch current with `master` and ask the maintainer to review the
-   final revision. Contributor PRs need one code-owner approval. New commits
-   dismiss stale approvals, so request a fresh review after pushing changes.
+Push to your fork and open a PR against `master`. Summarize the change and
+include the checks you ran, their results, and any known limitations. Link any
+related issue or Wall PR. Use `Closes #36` with the applicable issue number when
+the PR completes it. Redact credentials and private configuration from any
+logs or screenshots.
 
-All changes to `master` go through a PR. The branch must be current, all four
-required checks must pass, and review conversations must be resolved. The
-maintainer can use a PR-only exception for code-owner approval on their own
-changes. The checks, branch freshness, and conversation requirements apply to
-those PRs as well.
+GitHub requires maintainer approval before running workflows from external
+forks. Before merge, the branch must be current, all four required checks must
+pass, and review conversations must be resolved. The checks are **check**,
+**Dependency review**, **CodeQL (python)**, and **CodeQL (javascript-typescript)**.
+
+Contributor PRs need one code-owner approval. New commits dismiss stale
+approvals. The maintainer can use a PR-only exception for code-owner approval on
+their own PRs.
