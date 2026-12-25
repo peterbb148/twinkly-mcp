@@ -130,7 +130,7 @@ def test_registry_normalization_and_removal():
     assert card_registry.is_known("clock")
     card_registry.remove(" Clock ")
     assert card_registry.list_cards() == []
- def test_invalid_registration_leaves_catalog_intact(
+def test_invalid_registration_leaves_catalog_intact(
     client: TestClient,
 ) -> None:
     """Reject malformed card registration with 400 while preserving the catalog."""
