@@ -130,3 +130,15 @@ def test_registry_normalization_and_removal():
     assert card_registry.is_known("clock")
     card_registry.remove(" Clock ")
     assert card_registry.list_cards() == []
+ def test_invalid_registration_leaves_catalog_intact(
+    client: TestClient,
+) -> None:
+    """Reject malformed card registration with 400 while preserving the catalog."""
+    prior_catalog = client.get("/api/cards").json()
+    payload = {"cards": [42]}
+    response = client.post("/api/cards/register", json=payload)
+    assert response.status_code == 400
+    assert "error" in response.json()
+    assert len(command_queue) == 0
+    assert client.get("/api/cards").json() == prior_catalog
+
